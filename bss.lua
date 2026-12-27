@@ -4813,8 +4813,11 @@ end
 end a.aj=function()local c=a.cache.aj if not c then c={c=b()}a.cache.aj=c end return c.c end end do local function b()
 
 const c= {
-Auto=
-"自动",
+All=
+"全部",
+Enabled="已启用",
+Disabled="已禁用",
+Auto="自动",
 None="无",
 Manual="手动",
 Nectar="花蜜",
@@ -5879,7 +5882,7 @@ for E, F in y.Pool do
 			const H = `memorymatch_bl_{x}_{G}`
 			const I = type(D) == "table" and D[G] == true
 
-const J = m(B, G, H, I, function(J, K)
+const J = m(B, I18n.Option(G), H, I, function(J, K)
 				const L = d.Values[C]
 local _=type(L) == "table"
 
@@ -8202,7 +8205,7 @@ ab.Dropdown("默认面具", "convert_default_mask", {
 			}, "Diamond Mask", { Width = 250 }),
 		}, { Right = true, Enabled_D = true }),
 
-ab.Folder("Beesmas 设置", {
+ab.Folder("圣诞活动设置", {
 			ab.Switch("转化时维持清凉微风", "convert_cool_breeze", false),
 			ab.Switch("使用雪花转化", "convert_snowflake", false),
 			ab.Slider("使用雪花时机", "convert_snowflake_at", 1, 100, 95, {
@@ -8315,7 +8318,7 @@ ab.Folder("Boss 计时", {
 		ab.Label"树桩蜗牛：0?",
 	}, { Right = true, Enabled_D = true }),
 
-ab.Folder("Boss", {
+ab.Folder("首领", {
 		ab.Switch("等待幼年之爱", "baby_love", false),
 		ab.Switch("采集幼年之爱", "baby_love_farm", false, { Indent = true }),
 		ab.Switch("自动击杀隧道熊", "tunnel_bear", false),
@@ -8384,7 +8387,7 @@ ab.Folder("蚂蚁挑战", {
 		ab.Button("配置护符", "amulet_ant_open"),
 	}, { Right = true }),
 
-ab.Folder("Beesmas", {
+ab.Folder("圣诞活动", {
 		ab.Switch("自动雪熊", "snowbear", false),
 		ab.Switch("自动参加 Robo 派对", "roboparty", false),
 		ab.Switch("自动开启 Robo 派对", "roboparty_spawn", false),
@@ -8787,8 +8790,8 @@ ab.Slider("采集所需最低田地增益", "boosters_min", 1, 4, 1),
 		ab.Slider("剩余可摇骰子的最短时间", "boosters_dice_time", 0, 120, 90),
 	}),
 
-ab.Folder("Beesmas", {
-		ab.Switch("自动 Beesmas 盛宴", "beesmas_feast", false, { ShowIf = { Id = ad } }),
+ab.Folder("圣诞活动", {
+		ab.Switch("自动圣诞盛宴", "beesmas_feast", false, { ShowIf = { Id = ad } }),
 		ab.Switch("自动蜡烛", "candles", false),
 		ab.Switch("自动姜饼屋", "gingerbread_house", false),
 		ab.Switch("自动 Onett 瓶盖画", "onett_lid_art", false),
@@ -8974,7 +8977,7 @@ end a.aT=function()local ab=a.cache.aT if not ab then ab={c=aa()}a.cache.aT=ab e
 const ab = a.at()
 const ac = a.i()
 
-return ab.Tab("RBC", "rbxassetid://113324128574355", {
+return ab.Tab("Robo Bear 挑战", "rbxassetid://113324128574355", {
 	ab.Folder("Robo Bear 挑战", {
 		ab.Switch("自动 Robo Bear 挑战（RBC）", "rbc_enabled", false),
 		ab.Dropdown("预设", "rbc_preset", {
@@ -9120,7 +9123,7 @@ const ab = a.at()
 return ab.Tab("Webhook", "rbxassetid://10723426722", {
 	ab.Folder("Webhook", {
 		ab.Switch("启用 Webhook", "webhook", false),
-		ab.TextBox("Webhook URL", "webhook_url", ""),
+		ab.TextBox("Webhook 地址", "webhook_url", ""),
 		ab.Slider("Webhook 间隔（分钟）", "webhook_interval", 1, 60, 5),
 		ab.Button("发送测试", "webhook_test"),
 	}, { Enabled = true }),
@@ -9142,7 +9145,7 @@ ab.Folder("Webhook 设置", {
 
 ab.Folder("图表设置", {
 		ab.Switch("已启用", "webhook_graph", false),
-		ab.TextBox("Webhook URL", "webhook_graph_url", ""),
+		ab.TextBox("Webhook 地址", "webhook_graph_url", ""),
 		ab.Button("发送测试（图表）", "webhook_graph_test"),
 	}),
 
