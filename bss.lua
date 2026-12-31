@@ -3649,49 +3649,30 @@ for x in t do
 	end
 end
 
-const w
-
-= setmetatable({}, { __mode = "k" })
-
-const function x(y)
-	y.BackgroundColor3 = h
-	w[y] = true
-
-y.Destroying:Once(function()
-		w[y] = nil
-	end)
+const function w(x)
+	x.BackgroundColor3 = h
 end
 
-const function y(z)
-	if z ~= h then
-		h = z
-
-for A in w do
-			A.BackgroundColor3 = z
-		end
-	end
-end
-
-const function z(A, B)
-if type(A) == "string" then
-		const C = string.match(A, "^%s*(.-)%s*$")
-		if C and C ~= "" then
-			const D, E = pcall(Color3.fromHex, C)
-			if D and typeof(E) == "Color3" then
-				return E
+const function x(y, z)
+if type(y) == "string" then
+		const A = string.match(y, "^%s*(.-)%s*$")
+		if A and A ~= "" then
+			const B, C = pcall(Color3.fromHex, A)
+			if B and typeof(C) == "Color3" then
+				return C
 			end
 		end
 	end
 
-return B
+return z
 end
 
-const A = 0.6
-const B = 1.5
+const y = 0.6
+const z = 1.5
 
-const function C(D)
-if type(D) == "number" and D == D and D > 0 then
-		return math.clamp(D, A, B)
+const function A(B)
+if type(B) == "number" and B == B and B > 0 then
+		return math.clamp(B, y, z)
 	end
 
 return 1
@@ -3718,13 +3699,12 @@ MainColor = function()
 
 SetMainColor = v,
 	BindMainColor = u,
-	SetBackgroundColor = y,
-	BindBackgroundColor = x,
-	ParseColor = z,
+	BindBackgroundColor = w,
+	ParseColor = x,
 
-ScaleMin = A,
-	ScaleMax = B,
-	ParseWindowScale = C,
+ScaleMin = y,
+	ScaleMax = z,
+	ParseWindowScale = A,
 
 AddCorner = p,
 	AddListLayout = q,
@@ -11022,56 +11002,61 @@ return function(ai, aj)
 const ak = ac.CreateConsole()
 	const al = ak.Main
 
-const am = Vector2.new(450, aj.AbsoluteSize.Y)
-	const an = ab(al, "Atlas 控制台", ai, am, Vector2.new(300, 180))
-
-const b = ad(ak.Box, ak.Layout)
-	ak.CopyButton.Activated:Connect(b.Copy)
-	ak.ClearButton.Activated:Connect(b.Clear)
-
-local c = false
-	const d = ak.FilterButton
-
-const function e()
-		d.TextColor3 = if c then Color3.fromRGB(255, 230, 30) else Color3.new(1, 1, 1)
-		d.BackgroundColor3 = if c then ae.MainColor() else ae.ObjectColor
+const function am()
+const an = aj:FindFirstChildOfClass"UIScale"
+return if an and an:IsA"UIScale"then an.Scale else 1
 	end
-	e()
 
-d.Activated:Connect(function()
-		c = not c
-		b.SetFilter(c)
-		e()
-	end)
+const an = Vector2.new(450, aj.AbsoluteSize.Y / am())
+	const b = ab(al, "Atlas 控制台", ai, an, Vector2.new(300, 180))
+
+const c = ad(ak.Box, ak.Layout)
+	ak.CopyButton.Activated:Connect(c.Copy)
+	ak.ClearButton.Activated:Connect(c.Clear)
+
+local d = false
+	const e = ak.FilterButton
 
 const function f()
+		e.TextColor3 = if d then Color3.fromRGB(255, 230, 30) else Color3.new(1, 1, 1)
+		e.BackgroundColor3 = if d then ae.MainColor() else ae.ObjectColor
+	end
+	f()
+
+e.Activated:Connect(function()
+		d = not d
+		c.SetFilter(d)
+		f()
+	end)
+
+const function g()
 		if al.Visible then
 			al.Visible = false
 		else
-			const g = an.SetSize(an.GetExpandedSize().X, aj.AbsoluteSize.Y)
-			const h = g.X
+			const h = b.SetSize(b.GetExpandedSize().X, aj.AbsoluteSize.Y / am())
+			const i = h.X
 
-const i = ai.AbsoluteSize
-			const j = aj.AbsolutePosition.X + aj.AbsoluteSize.X + ah
-			const k = math.clamp(j, ah, math.max(ah, i.X - h - ah))
+const j = ai.AbsoluteSize
+			const k = aj.AbsolutePosition.X + aj.AbsoluteSize.X + ah
+			const l = math.clamp(k, ah, math.max(ah, j.X - i - ah))
 
-al.Position = UDim2.fromOffset(k, aj.AbsolutePosition.Y + ag:GetGuiInset().Y)
+al.Position = UDim2.fromOffset(l, aj.AbsolutePosition.Y + ag:GetGuiInset().Y)
 			al.Visible = true
 		end
 	end
 
-const g= {
-		Toggle = f,
+const h= {
+		Toggle = g,
 
-Log = b.Log,
-		Warn = b.Warn,
-		Error = b.Error,
-		Table = b.Table,
-		Status = b.Status,
+Log = c.Log,
+		Warn = c.Warn,
+		Error = c.Error,
+		Table = c.Table,
+		Status = c.Status,
 	}
 
 al.Parent = ai
-	return g
+	return h
 end
 end a.bj=function()local ab=a.cache.bj if not ab then ab={c=aa()}a.cache.bj=ab end return ab.c end end do local function aa()a.b()
 
