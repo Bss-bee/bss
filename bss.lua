@@ -7596,11 +7596,12 @@ const h = f.StickerTypes
 
 const i = a.an()
 const j = a.ab()
-const k = a.am()
-const l = a.ay()
-const m = a.aq()
+const k = a.av()
+const l = a.am()
+const m = a.ay()
+const n = a.aq()
 
-const n = {
+const o = {
 	Basic = "记忆配对",
 	BadgeGuild = "超级记忆配对",
 	Night = "夜间记忆配对",
@@ -7608,7 +7609,7 @@ const n = {
 	Winter = "冬季记忆配对",
 }
 
-const o = {
+const p = {
 	"Basic",
 	"BadgeGuild",
 	"Night",
@@ -7616,111 +7617,111 @@ const o = {
 	"Winter",
 }
 
-local p
-return function(q)
-	if p then
-		p:Destroy()
-		p = nil
+local q
+return function(r)
+	if q then
+		q:Destroy()
+		q = nil
 		return
 	end
 
-const r = k(q.Screen, q.Main, "记忆配对物品黑名单")
-	p = r.Instance
+const s = l(r.Screen, r.Main, "记忆配对物品黑名单")
+	q = s.Instance
 
-const s = r.Box
-	const t = s.TextBox
+const t = s.Box
+	const u = t.TextBox
 
-const u= {}
-	const v= {}
+const v= {}
+	const w= {}
 
-for w, x in g do
-		const y = n[w]
-		if not y then
+for x, y in g do
+		const z = o[x]
+		if not z then
 			continue
 		end
 
-const z = l(
+const A = m(
 			nil,
-			y,
-			s,
+			z,
+			t,
 			nil,
-			if w == "Basic"
+			if x == "Basic"
 				then {
 					Enabled = true,
 				}
 				else nil
 		)
 
-const A = z.Box
-		z.Instance.BackgroundColor3 = j.ModalTabsBackColor
-		z.Instance.LayoutOrder = table.find(o, w) or 10
+const B = A.Box
+		A.Instance.BackgroundColor3 = j.ModalTabsBackColor
+		A.Instance.LayoutOrder = table.find(p, x) or 10
 
-const B = `memorymatch_bl_{w}`
-		const C = d.Values[B]
-		const D= {}
+const C = `memorymatch_bl_{x}`
+		const D = d.Values[C]
+		const E= {}
 
-for E, F in x.Pool do
-			const G = F.Name
-			const H = `memorymatch_bl_{w}_{G}`
-			const I = type(C) == "table" and C[G] == true
+for F, G in y.Pool do
+			const H = G.Name
+			const I = `memorymatch_bl_{x}_{H}`
+			const J = type(D) == "table" and D[H] == true
 
-const J = m(A, I18n.Option(G), H, I, function(J, K)
-				const L = d.Values[B]
-local _=type(L) == "table"
+const K = n(B, k.Option(H), I, J, function(K, L)
+				const M = d.Values[C]
+local _=type(M) == "table"
 
-const M = table.clone(L)
-				M[G] = if K then true else nil
-				d.Set(B, M)
+const N = table.clone(M)
+				N[H] = if L then true else nil
+				d.Set(C, N)
 			end)
 
-const K = F.Prize.Category
-			const L = if K == "Sticker" then h[F.Prize.Type ] else nil
-			const M = if K == "Eggs" then e:FindFirstChild(F.Prize.Type .. "Icon") else nil
+const L = G.Prize.Category
+			const M = if L == "Sticker" then h[G.Prize.Type ] else nil
+			const N = if L == "Eggs" then e:FindFirstChild(G.Prize.Type .. "Icon") else nil
 
-const N = if L
-				then L.Image
-				elseif M and M:IsA"Decal"then M.Texture
+const O = if M
+				then M.Image
+				elseif N and N:IsA"Decal"then N.Texture
 				else nil
 
-if N then
-				const O = Instance.new"ImageLabel"
-O.BackgroundTransparency = 1
-				O.Image = N
-				O.Position = UDim2.fromOffset(25, 0)
-				O.Size = UDim2.fromOffset(20, 20)
-				O.Parent = J
+if O then
+				const P = Instance.new"ImageLabel"
+P.BackgroundTransparency = 1
+				P.Image = O
+				P.Position = UDim2.fromOffset(25, 0)
+				P.Size = UDim2.fromOffset(20, 20)
+				P.Parent = K
 
-const P = J.TextButton.TextLabel
-				P.Position = UDim2.fromOffset(50, 0)
+const Q = K.TextButton.TextLabel
+				Q.Position = UDim2.fromOffset(50, 0)
 			end
 
-u[J] = string.lower(F.Prize.Type) .. string.lower(w)
-			D[G] = d.GetUpdateEvent(H)
+v[K] = string.lower(G.Prize.Type) .. string.lower(x)
+			E[H] = d.GetUpdateEvent(I)
 		end
 
-const E = d.Subscribe(B, function(E)
-			if type(E) == "table" then
-				for F, G in D do
-					G(E[F] == true)
+const F = d.Subscribe(C, function(F)
+			if type(F) == "table" then
+				for G, H in E do
+					H(F[G] == true)
 				end
 			end
 		end)
 
-table.insert(v, E)
+table.insert(w, F)
 	end
 
-t:GetPropertyChangedSignal"Text":Connect(function()
-		const w = string.lower(t.Text)
+u:GetPropertyChangedSignal"Text":Connect(function()
+		const x = string.lower(u.Text)
 
-for x, y in u do
-			i.SetVisible(x, string.find(y, w, 1, true) ~= nil, false)
+for y, z in v do
+			i.SetVisible(y, string.find(z, x, 1, true) ~= nil, false)
 		end
 	end)
 
-r.Instance.Destroying:Once(function()
-		p = nil
-		for w, x in v do
-			x()
+s.Instance.Destroying:Once(function()
+		q = nil
+		for x, y in w do
+			y()
 		end
 	end)
 end
@@ -9493,82 +9494,83 @@ end a.a5=function()local ab=a.cache.a5 if not ab then ab={c=aa()}a.cache.a5=ab e
 
 const ac = a.aE()
 const ad = a.q()
+const ae = a.av()
 
-const ae = a.a3()
-const af = a.a4()
-const ag = a.a5()
+const af = a.a3()
+const ag = a.a4()
+const ah = a.a5()
 
-const ah = { "None" }
-for ai, aj in af do
-	table.insert(ah, aj)
+const ai = { "None" }
+for aj, ak in ag do
+	table.insert(ai, ak)
 end
 
-const function ai(aj, ak, al)
-	if al then
-		return ac.Dropdown(aj, ak, nil, "Dandelion 田地", { Field = true, Width = 250, Values = ad.List })
+const function aj(ak, al, am)
+	if am then
+		return ac.Dropdown(ak, al, nil, "Dandelion 田地", { Field = true, Width = 250, Values = ad.List })
 	end
 
-return ac.Dropdown(aj, ak, nil, "None", { Field = true, Start = "None", Width = 250, Values = ad.List })
+return ac.Dropdown(ak, al, nil, "None", { Field = true, Start = "None", Width = 250, Values = ad.List })
 end
 
-const function aj(ak)
-	local al = `planters_manual_planter{ak}_`
-	local am= {
-		ac.Switch("自动收获", al .. "harvest", false),
-		ac.Switch("自动种植", al .. "plant", false),
+const function ak(al)
+	local am = `planters_manual_planter{al}_`
+	local an= {
+		ac.Switch("自动收获", am .. "harvest", false),
+		ac.Switch("自动种植", am .. "plant", false),
 	}
 
-if ak == 1 then
-		table.insert(am, ac.Switch("在田地中采集", "planters_manual_farm_field", false))
+if al == 1 then
+		table.insert(an, ac.Switch("在田地中采集", "planters_manual_farm_field", false))
 	end
 
-table.insert(am, ac.Switch("不收获冒烟的种植器", al .. "ignore_smoking", false))
+table.insert(an, ac.Switch("不收获冒烟的种植器", am .. "ignore_smoking", false))
 	table.insert(
-		am,
-		ac.Dropdown("种植器", al .. "planter", af, "Plastic 种植器", { Planter = true, Width = 250 })
+		an,
+		ac.Dropdown("种植器", am .. "planter", ag, "Plastic 种植器", { Planter = true, Width = 250 })
 	)
 
-for an = 1, 4 do
+for b = 1, 4 do
 		table.insert(
-			am,
-			ai(`田地 {an}`, al .. "field" .. an, an == 1)
+			an,
+			aj(`田地 {b}`, am .. "field" .. b, b == 1)
 		)
 	end
 
-table.insert(am, ac.Switch("按百分比收获", al .. "harvest_at_percentage", true))
-	table.insert(am, ac.Slider("收获时机", al .. "harvest_at", 1, 100, 100))
-	table.insert(am, ac.Switch("按时间收获", al .. "harvest_after_time", false))
-	table.insert(am, ac.Slider("收获时间（小时）", al .. "time_to_harvest", 1, 16, 4))
+table.insert(an, ac.Switch("按百分比收获", am .. "harvest_at_percentage", true))
+	table.insert(an, ac.Slider("收获时机", am .. "harvest_at", 1, 100, 100))
+	table.insert(an, ac.Switch("按时间收获", am .. "harvest_after_time", false))
+	table.insert(an, ac.Slider("收获时间（小时）", am .. "time_to_harvest", 1, 16, 4))
 
-return ac.Folder(`种植器 {ak}`, am, {
+return ac.Folder(`种植器 {al}`, an, {
 		ShowIf = { Id = "planters_method", Value = "Manual" },
 	})
 end
 
-const function ak(al)
-	local am = `planters_cycles_cycle{al}_`
-	local an= {
-		ac.Switch("按百分比收获", am .. "harvest_at_percentage", true),
-		ac.Slider("收获时机", am .. "harvest_at", 1, 100, 100),
-		ac.Switch("按时间收获", am .. "harvest_after_time", false),
-		ac.Slider("收获时间（小时）", am .. "time_to_harvest", 1, 6, 2),
-		ac.Switch("不收获冒烟的种植器", am .. "ignore_smoking", false),
+const function al(am)
+	local an = `planters_cycles_cycle{am}_`
+	local b= {
+		ac.Switch("按百分比收获", an .. "harvest_at_percentage", true),
+		ac.Slider("收获时机", an .. "harvest_at", 1, 100, 100),
+		ac.Switch("按时间收获", an .. "harvest_after_time", false),
+		ac.Slider("收获时间（小时）", an .. "time_to_harvest", 1, 6, 2),
+		ac.Switch("不收获冒烟的种植器", an .. "ignore_smoking", false),
 	}
 
-for b = 1, 3 do
-		table.insert(an, ac.Space(5))
-		table.insert(an, ac.Label(`种植器 {b}`))
+for c = 1, 3 do
+		table.insert(b, ac.Space(5))
+		table.insert(b, ac.Label(`种植器 {c}`))
 		table.insert(
-			an,
-			ac.Dropdown("种植器", am .. "planter" .. b, ah, "None", {
+			b,
+			ac.Dropdown("种植器", an .. "planter" .. c, ai, "None", {
 				Planter = true,
 				Width = 250,
 			})
 		)
-		table.insert(an, ai("田地", am .. "field" .. b, true))
+		table.insert(b, aj("田地", an .. "field" .. c, true))
 	end
 
-return ac.Folder(`循环 {al}`, an, {
+return ac.Folder(`循环 {am}`, b, {
 		ShowIf = { Id = "planters_method", Value = "Cycles" },
 	})
 end
@@ -9588,14 +9590,14 @@ ac.Folder("种植器计时", {
 ac.Folder(
 		"花蜜",
 		(function()
-			local al= {
+			local am= {
 				ac.Switch("在田地中采集", "planters_nectar_farm_field", false),
 				ac.Switch("不收获冒烟的种植器", "planters_nectar_ignore_smoking", false),
 				ac.Switch("忽略田地退化", "planters_nectar_ignore_field_degradation", true),
 				ac.Dropdown("预设", "planters_nectar_preset", { "Blue", "Red", "White", "Custom" }, "Custom", {
 					Width = 250,
 				}),
-				ac.Dropdown("允许的种植器", "planters_nectar_allowed_planters", af, nil, {
+				ac.Dropdown("允许的种植器", "planters_nectar_allowed_planters", ag, nil, {
 					Planter = true,
 					Multiple = true,
 					Width = 250,
@@ -9612,15 +9614,15 @@ ac.Folder(
 				ac.Slider("收获时间（小时）", "planters_nectar_time_to_harvest", 1, 6, 2),
 			}
 
-for am, an in ae do
-				local b = string.lower(an)
-				table.insert(al, ac.Switch(`采集 {I18n.Option(an)} 花蜜`, `planters_nectar_{b}`, false))
-				table.insert(al, ac.Slider("优先级", `planters_nectar_{b}_p`, 1, 5, am))
-				table.insert(al, ac.Slider("最小值（小时）", `planters_nectar_{b}_min`, 1, 24, 16))
+for an, b in af do
+				local c = string.lower(b)
+				table.insert(am, ac.Switch(`采集 {ae.Option(b)} 花蜜`, `planters_nectar_{c}`, false))
+				table.insert(am, ac.Slider("优先级", `planters_nectar_{c}_p`, 1, 5, an))
+				table.insert(am, ac.Slider("最小值（小时）", `planters_nectar_{c}_min`, 1, 24, 16))
 			end
 
-table.insert(al, ac.Label"优先级 1 最重要")
-			return al
+table.insert(am, ac.Label"优先级 1 最重要")
+			return am
 		end)(),
 		{
 			ShowIf = { Id = "planters_method", Value = "花蜜" },
@@ -9632,12 +9634,12 @@ ac.Folder("月度奖励", {
 		ac.Label"此功能尚未完成",
 		ac.Switch("自动月度奖励", "planters_rewards_enabled", false),
 		ac.Switch("采集漩涡蜡", "planters_rewards_swirled", false),
-		ac.Dropdown("漩涡蜡种植器", "planters_rewards_swirled_p", ag, nil, {
+		ac.Dropdown("漩涡蜡种植器", "planters_rewards_swirled_p", ah, nil, {
 			Planter = true,
 			Multiple = true,
 		}),
 		ac.Switch("采集腐蚀蜡", "planters_rewards_caustic", false),
-		ac.Dropdown("腐蚀蜡种植器", "planters_rewards_caustic_p", ag, nil, {
+		ac.Dropdown("腐蚀蜡种植器", "planters_rewards_caustic_p", ah, nil, {
 			Planter = true,
 			Multiple = true,
 		}),
@@ -9645,14 +9647,14 @@ ac.Folder("月度奖励", {
 		ac.Button("打印计时", "planters_rewards_print_timers"),
 	}, { Right = true, Enabled_D = true }),
 
-aj(1),
-	aj(2),
-	aj(3),
-	ak(1),
+ak(1),
 	ak(2),
 	ak(3),
-	ak(4),
-	ak(5),
+	al(1),
+	al(2),
+	al(3),
+	al(4),
+	al(5),
 })
 end a.a6=function()local ab=a.cache.a6 if not ab then ab={c=aa()}a.cache.a6=ab end return ab.c end end do local function aa()
 const ab = a.aE()
