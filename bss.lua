@@ -6189,8 +6189,8 @@ end a.au=function()local c=a.cache.au if not c then c={c=b()}a.cache.au=c end re
 const c= {
 Flames=
 "火焰",
-Lobs="抛投物",
-	["Lob Priorities"] = "抛投物优先级",
+Lobs="代币",
+	["Lob Priorities"] = "代币优先级",
 Glob="黏球",
 	["White Boost"] = "白色增益",
 	["Buzz Bomb"] = "嗡嗡炸弹",
@@ -8580,7 +8580,7 @@ ac.Slider("优先级", ah .. al .. "_prio", 1, af, 1, {
 table.insert(ag, ac.Folder(ad.Option(ak), am))
 end
 
-return ac.Tab("抛投物优先级", "", ag)
+return ac.Tab("代币优先级", "", ag)
 end a.aN=function()local ab=a.cache.aN if not ab then ab={c=aa()}a.cache.aN=ab end return ab.c end end do local function aa()a.b()
 
 const ac = a.aE()
@@ -8989,7 +8989,7 @@ ab.Folder("采集设置", {
 
 ab.Switch("采集花簇", "blooms", false, { Settings = "blooms_open" }),
 			ab.Switch("采集花瓣", "petals", true, { Settings = "petals_open" }),
-			ab.Switch("采集抛投物", "lobs", true, { Settings = "lobs_open" }),
+			ab.Switch("采集代币", "lobs", true, { Settings = "lobs_open" }),
 
 ab.Switch("采集绒毛炸弹", "fuzz_bombs", false),
 			ab.Switch("采集树叶", "leaves", false),
