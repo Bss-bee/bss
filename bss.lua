@@ -6611,7 +6611,7 @@ Cog="齿轮",
 	["Hard Wax"] = "硬蜡",
 Impale="刺穿",
 	["Magic Bean"] = "魔法豆",
-	["Marshmallow Bee"] = "棉花糖蜜蜂",
+	["Marshmallow Bee"] = "棉花糖蜂",
 	["Moon Charm"] = "月亮护符",
 Neonberry="霓虹莓",
 Pineapple="菠萝",
@@ -6765,7 +6765,7 @@ Moon="月亮",
 Gummy="软糖",
 BasicBee=
 
-"基础蜜蜂",
+"基础蜂",
 BomberBee="轰炸蜂",
 BraveBee="勇敢蜂",
 BumbleBee="大黄蜂",
@@ -6813,7 +6813,7 @@ Whirligig="旋转风车",
 	["Coconut Crab"] = "椰子蟹",
 	["Commando Chick"] = "突击小鸡",
 	["King Beetle"] = "甲虫王",
-	["Mondo Chick"] = "Mondo 小鸡",
+	["Mondo Chick"] = "蒙多小鸡",
 	["Robo Party"] = "Robo 派对",
 Snowbear="雪熊",
 	["Stick Bug"] = "竹节虫",
@@ -9524,9 +9524,9 @@ ab.Folder("恶毒蜂", {
 		ab.Slider("最大等级", "vicious_max", 1, 12, 12, { Indent = true }),
 	}),
 
-ab.Folder("风之蜜蜂", {
+ab.Folder("风蜂", {
 		ab.Label"此功能尚未完成",
-		ab.Switch("自动击杀风之蜜蜂", "windy", false),
+		ab.Switch("自动击杀风蜂", "windy", false),
 		ab.Slider("最小等级", "windy_min", 1, 25, 1, { Indent = true }),
 		ab.Slider("最大等级", "windy_max", 1, 25, 25, { Indent = true }),
 		ab.Switch("停止采集降级战利品", "windy_degrade", false, { Indent = true }),
@@ -9544,10 +9544,10 @@ ab.Folder("Coconut Crab", {
 	}),
 
 ab.Folder("Mondo Chick", {
-		ab.Switch("自动击杀 Mondo 小鸡", "mondo", false),
-		ab.Switch("收集 Mondo 小鸡战利品", "mondo_loot", false),
-		ab.Slider("击杀 Mondo 小鸡的时间（分钟）", "mondo_time", 1, 15, 15),
-		ab.Switch("准备击杀 Mondo 小鸡", "mondo_prep", false),
+		ab.Switch("自动击杀 蒙多小鸡", "mondo", false),
+		ab.Switch("收集 蒙多小鸡战利品", "mondo_loot", false),
+		ab.Slider("击杀 蒙多小鸡的时间（分钟）", "mondo_time", 1, 15, 15),
+		ab.Switch("准备击杀 蒙多小鸡", "mondo_prep", false),
 		ab.Slider("刷新前时间（秒）", "mondo_prep_time", 1, 60, 20, {
 			Indent = true,
 			ShowIf = { Id = "mondo_prep" },
