@@ -12958,184 +12958,185 @@ end a.by=function()local ab=a.cache.by if not ab then ab={c=aa()}a.cache.by=ab e
 
 const ac = a.f()
 const ad = a.e()
+const ae = a.i()
 
-const ae = a.a()
-const af = ae.CoreGui
-const ag = ae.UserInputService
-const ah = ae.WaitWhile
+const af = a.a()
+const ag = af.CoreGui
+const ah = af.UserInputService
+const ai = af.WaitWhile
 
-const ai = a.ac()
-const aj = ai.AddCorner
-const ak = ai.AddPadding
-const b = ai.AddListLayout
+const aj = a.ac()
+const ak = aj.AddCorner
+const b = aj.AddPadding
+const c = aj.AddListLayout
 
-const c = a.al()
-const d = a.bk()
-const e = a.bp()
-const f = a.bs()
-const g = a.bt()
+const d = a.al()
+const e = a.bk()
+const f = a.bp()
+const g = a.bs()
+const h = a.bt()
 
-const h = a.ak()
-const i = a.by()
+const i = a.ak()
+const j = a.by()
 
-return function(j)
+return function(k)
 if _G.atlas then
 		_G.atlas:Destroy()
 
-ah(function()
+ai(function()
 			return _G.atlas ~= nil
 		end, 3)
 	end
 
-const k = Instance.new"ScreenGui"
-k.DisplayOrder = -1
-k.ScreenInsets = Enum.ScreenInsets.None
-	k.Parent = if gethui then gethui() else af
-	_G.atlas = k
+const l = Instance.new"ScreenGui"
+l.DisplayOrder = -1
+l.ScreenInsets = Enum.ScreenInsets.None
+	l.Parent = if gethui then gethui() else ag
+	_G.atlas = l
 
-const l = k.AbsoluteSize.X >= 850 and k.AbsoluteSize.Y >= 500
-	ac.Desktop = l
+const m = l.AbsoluteSize.X >= 850 and l.AbsoluteSize.Y >= 500
+	ac.Desktop = m
 
-const m = if l then Vector2.new(750, 407) else Vector2.new(450, 280)
-	const n= {}
+const n = if m then Vector2.new(750, 407) else Vector2.new(450, 280)
+	const o= {}
 
-const o = (Instance.new"Frame")
-o.Active = true
-	o.BackgroundColor3 = ai.BackgroundColor
-	o.BorderSizePixel = 0
-	o.ClipsDescendants = true
-	aj(o, 5)
-	o.Parent = k
-	const p = Instance.new"UIScale"
-p.Parent = o
+const p = (Instance.new"Frame")
+p.Active = true
+	p.BackgroundColor3 = aj.BackgroundColor
+	p.BorderSizePixel = 0
+	p.ClipsDescendants = true
+	ak(p, 5)
+	p.Parent = l
+	const q = Instance.new"UIScale"
+q.Parent = p
 
-const q = Instance.new"Frame"
-q.BackgroundColor3 = ai.TabsBackColor
-	q.BorderSizePixel = 0
-	q.Position = UDim2.fromOffset(0, 25)
-	q.Size = UDim2.new(0, 90, 1, -25)
-	aj(q, 5)
-	q.Parent = o
-
-const r = Instance.new"ScrollingFrame"
-r.AutomaticCanvasSize = Enum.AutomaticSize.Y
-	r.BackgroundTransparency = 1
+const r = Instance.new"Frame"
+r.BackgroundColor3 = aj.TabsBackColor
 	r.BorderSizePixel = 0
-	r.CanvasSize = UDim2.new()
-	r.ScrollBarThickness = 0
-	r.ScrollingDirection = Enum.ScrollingDirection.Y
-	r.Position = UDim2.fromOffset(5, 5)
-	r.Size = UDim2.new(1, -5, 1, -10)
-	ak(r, { Right = 5 })
-	b(r, 4)
-	r.Parent = q
+	r.Position = UDim2.fromOffset(0, 25)
+	r.Size = UDim2.new(0, 90, 1, -25)
+	ak(r, 5)
+	r.Parent = p
 
-const function s(t)
-		const u = t.X >= 700 and t.Y >= 350
+const s = Instance.new"ScrollingFrame"
+s.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	s.BackgroundTransparency = 1
+	s.BorderSizePixel = 0
+	s.CanvasSize = UDim2.new()
+	s.ScrollBarThickness = 0
+	s.ScrollingDirection = Enum.ScrollingDirection.Y
+	s.Position = UDim2.fromOffset(5, 5)
+	s.Size = UDim2.new(1, -5, 1, -10)
+	b(s, { Right = 5 })
+	c(s, 4)
+	s.Parent = r
 
-if u ~= ac.Desktop then
-			ac.Desktop = u
+const function t(u)
+		const v = u.X >= 700 and u.Y >= 350
 
-const v = ac.SelectedTab
-			const w = if v then n[v.Index] else nil
+if v ~= ac.Desktop then
+			ac.Desktop = v
 
-if w then
-				w.SetLayout(u)
+const w = ac.SelectedTab
+			const x = if w then o[w.Index] else nil
+
+if x then
+				x.SetLayout(v)
 			end
 		end
 	end
 
-const t = h(o, j, k, m, Vector2.new(450, 280), {
-		OnSizeChanged = s,
+const u = i(p, k, l, n, Vector2.new(450, 280), {
+		OnSizeChanged = t,
 	})
 
-const u = t.Bar
-	const v = u.TextLabel
-
-const function w(x)
-
-const y = if x and x:match"%S"then x else nil
-		v.Text = y or j
-	end
-
-o.BackgroundColor3 = ai.ParseColor(Config.Values.window_background, ai.OriginalBackgroundColor)
+const v = u.Bar
+	const w = v.TextLabel
 
 const function x(y)
-		const z = ai.ParseWindowScale(y)
-		p.Scale = z
 
-const A = t.GetExpandedSize()
-		const B = t.SetSize(A.X, A.Y)
-		o.Position = ai.CenteredPosition(k.AbsoluteSize, B * z)
+const z = if y and y:match"%S"then y else nil
+		w.Text = z or k
 	end
+
+p.BackgroundColor3 = aj.ParseColor(ae.Values.window_background, aj.OriginalBackgroundColor)
 
 const function y(z)
-		o.BackgroundColor3 = ai.ParseColor(z, ai.OriginalBackgroundColor)
+		const A = aj.ParseWindowScale(z)
+		q.Scale = A
+
+const B = u.GetExpandedSize()
+		const C = u.SetSize(B.X, B.Y)
+		p.Position = aj.CenteredPosition(l.AbsoluteSize, C * A)
 	end
 
-x(Config.Values.window_scale)
-	y(Config.Values.window_background)
-	k.Destroying:Once(Config.Subscribe("window_scale", x))
-	k.Destroying:Once(Config.Subscribe("window_background", y))
+const function z(A)
+		p.BackgroundColor3 = aj.ParseColor(A, aj.OriginalBackgroundColor)
+	end
 
-const z = g(k, o)
+y(ae.Values.window_scale)
+	z(ae.Values.window_background)
+	l.Destroying:Once(ae.Subscribe("window_scale", y))
+	l.Destroying:Once(ae.Subscribe("window_background", z))
 
-ac.Notify = d(k)
-	local A
+const A = h(l, p)
 
-const B = e(k, o)
-	const C = c(u, "控制台", UDim.new(1, -90))
-	C.Activated:Connect(B.Toggle)
-	ac.Console = B
+ac.Notify = e(l)
+	local B
 
-ad.Add("keybinds", ag.InputBegan:Connect(function(D)
-		if D.KeyCode == Enum.KeyCode.Semicolon then
-			if ag:GetFocusedTextBox() then
+const C = f(l, p)
+	const D = d(v, "控制台", UDim.new(1, -90))
+	D.Activated:Connect(C.Toggle)
+	ac.Console = C
+
+ad.Add("keybinds", ah.InputBegan:Connect(function(E)
+		if E.KeyCode == Enum.KeyCode.Semicolon then
+			if ah:GetFocusedTextBox() then
 				return
 			end
 
-o.Visible = not o.Visible
+p.Visible = not p.Visible
 			return
 		end
 
-if A then
-			if D.KeyCode == Enum.KeyCode.Escape and A.IsOpen() then
-				A.Close()
+if B then
+			if E.KeyCode == Enum.KeyCode.Escape and B.IsOpen() then
+				B.Close()
 				return
 			end
 
-if D.KeyCode == Enum.KeyCode.F and (
-				ag:IsKeyDown(Enum.KeyCode.LeftControl)
-				or ag:IsKeyDown(Enum.KeyCode.RightControl)
+if E.KeyCode == Enum.KeyCode.F and (
+				ah:IsKeyDown(Enum.KeyCode.LeftControl)
+				or ah:IsKeyDown(Enum.KeyCode.RightControl)
 			) then
-				const E = ag:GetFocusedTextBox()
-				if not E or E == A.TextBox then
-					o.Visible = true
-					t.SetCollapsed(false)
-					A.Toggle()
+				const F = ah:GetFocusedTextBox()
+				if not F or F == B.TextBox then
+					p.Visible = true
+					u.SetCollapsed(false)
+					B.Toggle()
 				end
 			end
 		end
 	end))
 
-const D= function(D, E)
-		A = f(D)
-		const F = c(u, "搜索", UDim.new(1, -155))
-		F.Activated:Connect(A.Toggle)
+const E= function(E, F)
+		B = g(E)
+		const G = d(v, "搜索", UDim.new(1, -155))
+		G.Activated:Connect(B.Toggle)
 
-const G = i(D, E)
-		A.SetItems(G)
+const H = j(E, F)
+		B.SetItems(H)
 	end
 
 return {
-		Screen = k,
-		Main = o,
-		TabButtons = r,
-		Tabs = n,
+		Screen = l,
+		Main = p,
+		TabButtons = s,
+		Tabs = o,
 
-SetTitle = w,
-		SetMobileToggle = z,
-		Load = D,
+SetTitle = x,
+		SetMobileToggle = A,
+		Load = E,
 	}
 end
 end a.bz=function()local ab=a.cache.bz if not ab then ab={c=aa()}a.cache.bz=ab end return ab.c end end do local function aa()a.b()
