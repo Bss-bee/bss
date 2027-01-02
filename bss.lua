@@ -54655,7 +54655,7 @@ if x < t then
 		end
 	end
 
-const s, t = ag.Button("玩具", true, d, p)
+const s, t = ag.Button("Toys", true, d, p)
 	return if s and t ~= "Red" then 0 else 30
 end
 
@@ -54806,14 +54806,14 @@ if x then
 	end
 
 u.Status(nil, "正在执行：", r)
-	ag.Button("玩具", nil, d, w)
+	ag.Button("Toys", nil, d, w)
 
 const z = g(function()
 		if ae.Cancelled then
 			return false
 		end
 local
-z, A =ag.Button("玩具", true, d, w)
+z, A =ag.Button("Toys", true, d, w)
 		return A ~= "Red"
 	end, 5)
 
